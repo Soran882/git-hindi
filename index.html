@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vue Basics</title>
+    <style>
+      html,
+      body {
+        height: 100vh;
+      }
+      body {
+        background-color: #333;
+        color: #fff;
+        font-size: 28px;
+        font-family: Arial, Helvetica, sans-serif;
+        display: grid;
+        place-items: center;
+      }
+
+      button {
+        padding: 5px 20px;
+        font-size: 22px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .text-green {
+        color: green;
+      }
+
+      .text-red {
+        color: red;
+      }
+    </style>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div id="app">
+      <button :class="active ? 'text-red' : 'text-green'" @click="toggle">
+        Click Me
+      </button>
+    </div>
+
+    <script>
+      Vue.createApp({
+        data() {
+          return {
+            greeting: "Learn Vue3",
+            active: false,
+          };
+        },
+
+        methods: {
+          toggle() {
+            this.active = !this.active;
+          },
+        },
+
+        mounted() {
+          setTimeout(() => {
+            this.greeting = "i'm changed";
+          }, 3000);
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>
